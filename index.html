@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tax Calculator App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div>
+          <p class="eyebrow">Programming Fundamentals Final Project</p>
+          <h1>Tax Calculator App</h1>
+          <p class="subtitle">
+            Calculate Canadian federal and provincial taxes from tax bracket data.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <section class="card form-card" aria-labelledby="calculator-heading">
+        <h2 id="calculator-heading">Income Information</h2>
+        <p class="helper-text">
+          Enter your annual income. The results update automatically as you type.
+        </p>
+
+        <div id="loading" class="status loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          Loading tax bracket data...
+        </div>
+
+        <div id="errorMessage" class="status error hidden" role="alert"></div>
+
+        <form id="taxForm" novalidate>
+          <div class="form-group">
+            <label for="incomeInput">Annual income</label>
+            <input
+              id="incomeInput"
+              name="income"
+              type="number"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="Example: 75000"
+              autocomplete="off"
+              disabled
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="provinceSelect">Province</label>
+            <select id="provinceSelect" name="province" disabled>
+              <option value="">Loading...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="yearDisplay">Tax year</label>
+            <input id="yearDisplay" type="text" value="--" readonly />
+          </div>
+
+          <button id="resetButton" class="reset-button" type="button" disabled>
+            Reset
+          </button>
+        </form>
+      </section>
+
+      <section class="card result-card" aria-labelledby="results-heading">
+        <h2 id="results-heading">Tax Results</h2>
+
+        <div class="result-grid" aria-live="polite">
+          <article class="result-item">
+            <h3>Federal Tax</h3>
+            <p id="federalTax" class="amount">$0.00</p>
+          </article>
+
+          <article class="result-item">
+            <h3>Provincial Tax</h3>
+            <p id="provincialTax" class="amount">$0.00</p>
+          </article>
+
+          <article class="result-item total">
+            <h3>Total Tax</h3>
+            <p id="totalTax" class="amount">$0.00</p>
+          </article>
+        </div>
+
+        <aside class="note" aria-label="Calculation note">
+          <strong>Note:</strong> This calculator uses progressive tax brackets from the REST endpoint.
+          It does not include deductions, credits, surtaxes, CPP, or EI.
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Tax Calculator App &copy; 2026</p>
+    </footer>
+  </body>
+</html>
